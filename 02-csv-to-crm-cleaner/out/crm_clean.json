@@ -1,0 +1,42 @@
+[
+  {
+    "company": "Midwest Surgical Group",
+    "company_key": "midwest surgical group",
+    "contact_name": "Dr. Marcus Vance",
+    "email": "mvance@midwestsurg.org",
+    "phone": "(313) 555-0144",
+    "state": "MI",
+    "zip": "48201",
+    "est_value_usd": 12000.0
+  },
+  {
+    "company": "Great Lakes Anesthesia Partners",
+    "company_key": "great lakes anesthesia partners",
+    "contact_name": "Sarah Chen",
+    "email": "schen@glap.io",
+    "phone": "(810) 555-0177",
+    "state": "MI",
+    "zip": "48507",
+    "est_value_usd": 8250.5
+  },
+  {
+    "company": "Acme Health Systems, LLC",
+    "company_key": "acme health systems",
+    "contact_name": "Jane Doe",
+    "email": "jane.doe@acmehealth.com",
+    "phone": "(248) 555-0192",
+    "state": "MI",
+    "zip": "48346",
+    "est_value_usd": 4500.0
+  },
+  {
+    "company": "Summit Ortho Clinic",
+    "company_key": "summit ortho clinic",
+    "contact_name": "Alex Rivera",
+    "email": "arivera@summitortho.com",
+    "phone": "(734) 555-0188",
+    "state": "MI",
+    "zip": "48104",
+    "est_value_usd": 3200.0
+  }
+]

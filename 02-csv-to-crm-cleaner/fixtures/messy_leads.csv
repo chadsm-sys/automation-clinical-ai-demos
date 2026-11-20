@@ -1,0 +1,8 @@
+company,contact_name,email,phone,state,zip,est_value
+"  acme health systems, llc  ","  JANE DOE ","JANE.DOE@ACMEHEALTH.COM ","(248) 555-0192","michigan","48346-1201","$4,500.00"
+"Acme Health Systems LLC","Jane Doe","jane.doe@acmehealth.com","248.555.0192","MI","48346","4500"
+"  Midwest Surgical Group ","Dr. Marcus   Vance","mvance@midwestsurg.org","1-313-555-0144","MI","48201","$12,000"
+"BAD LEAD CORP","Test User","not-an-email","555-12","ZZ","999","N/A"
+"great lakes anesthesia partners","sarah chen","schen@glap.io","810 555 0177","mi","48507","$8,250.50"
+"Great Lakes Anesthesia Partners, Inc.","Sarah Chen","schen@glap.io","","MI","48507","8250.50"
+"Summit Ortho Clinic","Alex Rivera","arivera@summitortho.com","734-555-0188","Michigan","48104","$3,200"

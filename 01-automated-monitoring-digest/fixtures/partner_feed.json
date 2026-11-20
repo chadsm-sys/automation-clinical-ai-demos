@@ -1,0 +1,29 @@
+[
+  {
+    "id": "pf-101",
+    "title": "Fixed-Price Python Workflow Automation for Clinic Intake Reports",
+    "org": "NorthStar Health Ops",
+    "budget_usd": 1800,
+    "url": "https://example.org/opps/pf-101",
+    "published": "2026-11-19",
+    "summary": "Seeking async fixed-price contractor to build automated Python API pipeline turning Epic export CSVs into weekly executive healthcare dashboards."
+  },
+  {
+    "id": "pf-102",
+    "title": "Outbound Cold Calling Sales Rep (On-site only)",
+    "org": "Generic Call Co",
+    "budget_usd": 400,
+    "url": "https://example.org/opps/pf-102",
+    "published": "2026-11-19",
+    "summary": "On-site only high-volume cold calling role."
+  },
+  {
+    "id": "pf-103",
+    "title": "Automated Competitor Price & Inventory Alert Pipeline",
+    "org": "Summit Supply Group",
+    "budget_usd": 1250,
+    "url": "https://example.org/opps/pf-103",
+    "published": "2026-11-20",
+    "summary": "Fixed-price Python workflow automation script to monitor supplier API feeds and flag 30%+ margin drops daily."
+  }
+]
