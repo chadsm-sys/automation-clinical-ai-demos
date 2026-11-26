@@ -73,12 +73,22 @@ def normalize_zip(raw: str) -> tuple[str, bool]:
     return clean_ws(raw), False
 
 
+_CSV_FORMULA_PREFIXES = ("=", "+", "-", "@", "\t", "\r")
+
+
+def _csv_safe(v: Any) -> Any:
+    return ("'" + v) if isinstance(v, str) and v.startswith(_CSV_FORMULA_PREFIXES) else v
+
+
 def normalize_money(raw: str) -> float | None:
-    cleaned = re.sub(r"[^0-9.]", "", raw or "")
+    cleaned = re.sub(r"[^0-9.-]", "", raw or "")
     if not cleaned:
         return None
     try:
-        return round(float(cleaned), 2)
+        val = float(cleaned)
+        if not (val == val) or val in (float("inf"), float("-inf")) or val < 0:
+            return None
+        return round(val, 2)
     except ValueError:
         return None
 
@@ -145,7 +155,7 @@ def clean_csv(input_path: Path, out_dir: Path) -> dict[str, Any]:
     with csv_out.open("w", newline="", encoding="utf-8") as f:
         w = csv.DictWriter(f, fieldnames=fields, extrasaction="ignore")
         w.writeheader()
-        w.writerows(clean_rows)
+        w.writerows({k: _csv_safe(r.get(k, "")) for k in fields} for r in clean_rows)
 
     json_out = out_dir / "crm_clean.json"
     json_out.write_text(json.dumps(clean_rows, indent=2), encoding="utf-8")

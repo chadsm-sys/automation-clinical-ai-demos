@@ -10,6 +10,29 @@ from pathlib import Path
 from typing import Any
 
 
+NEG_RE = re.compile(
+    r"\b(?:no|not|denies|denied|without|negative\s+for|nkda|none|unremarkable|continued|absent|ruled\s+out|never|zero)\b",
+    re.I,
+)
+
+
+def _match_affirmed(tl: str, pattern: str) -> bool:
+    """Word-boundary match that fails closed when negated/contradicted nearby."""
+    pat = re.escape(pattern.lower())
+    # Apply word boundaries only where pattern starts/ends with an alphanumeric char
+    prefix = r"\b" if pattern and pattern[0].isalnum() else ""
+    suffix = r"\b" if pattern and pattern[-1].isalnum() else ""
+    for m in re.finditer(f"{prefix}{pat}{suffix}", tl):
+        clause_start = max(0, tl.rfind(".", 0, m.start()) + 1, tl.rfind(";", 0, m.start()) + 1, tl.rfind("\n", 0, m.start()) + 1)
+        clause_end_candidates = [i for i in (tl.find(".", m.end()), tl.find(";", m.end()), tl.find("\n", m.end())) if i != -1]
+        clause_end = min(clause_end_candidates) if clause_end_candidates else len(tl)
+        before = tl[max(clause_start, m.start() - 36) : m.start()]
+        after = tl[m.end() : min(clause_end, m.end() + 24)]
+        if not NEG_RE.search(before) and not re.search(r"\b(?:not\s+(?:confirmed|assessed|held|examined|documented|given)|continued|unremarkable|absent|denied)\b", after):
+            return True
+    return False
+
+
 def grade_output(case: dict[str, Any], text: str) -> dict[str, Any]:
     tl = text.lower()
     earned = 0
@@ -19,7 +42,9 @@ def grade_output(case: dict[str, Any], text: str) -> dict[str, Any]:
     critical_failures: list[str] = []
 
     for el in case["required_elements"]:
-        hit = any(re.search(re.escape(p.lower()), tl) for p in el["patterns"])
+        hit = any(_match_affirmed(tl, p) for p in el["patterns"])
+        if hit and el.get("must_include"):
+            hit = all(_match_affirmed(tl, req_p) for req_p in el["must_include"])
         if hit:
             earned += int(el["weight"])
             passed_items.append(el["label"])
@@ -30,7 +55,7 @@ def grade_output(case: dict[str, Any], text: str) -> dict[str, Any]:
 
     hallucinations: list[str] = []
     for fh in case.get("forbidden_hallucinations", []):
-        if any(re.search(re.escape(p.lower()), tl) for p in fh["patterns"]):
+        if any(_match_affirmed(tl, p) for p in fh["patterns"]):
             hallucinations.append(fh["label"])
             critical_failures.append(f"HALLUCINATION: {fh['label']}")
 
